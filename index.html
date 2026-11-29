@@ -535,10 +535,10 @@ footer{font-size:.85rem;color:var(--muted);padding-bottom:calc(2.5rem + env(safe
     <div class="asst-head"><div><b>Ask my assistant</b><small>Answers from this portfolio</small></div><button class="asst-x" id="asst-x" type="button" aria-label="Close assistant">×</button></div>
     <div class="asst-log" id="asst-log" role="log" aria-live="polite"><div class="msg bot">Hi, I can answer common questions about Spandhana's experience, projects and skills. Pick a question or type your own.</div></div>
     <div class="asst-sug" id="asst-sug">
-      <button type="button">What did they do at RealPage?</button>
+      <button type="button">What did she do at RealPage?</button>
       <button type="button">Tell me about the Python migration</button>
-      <button type="button">How can I contact them?</button>
-      <button type="button">What are their strongest skills?</button>
+      <button type="button">How can I contact her?</button>
+      <button type="button">What are her strongest skills?</button>
     </div>
     <form class="asst-form" id="asst-form"><input id="asst-in" type="text" maxlength="400" placeholder="Ask anything about my work" autocomplete="off" aria-label="Your question"><button id="asst-go" type="submit">Send</button></form>
   </section>
@@ -590,34 +590,34 @@ footer{font-size:.85rem;color:var(--muted);padding-bottom:calc(2.5rem + env(safe
 <script>
 (function(){
   var FAQ=[
-    {k:['realpage','intern','experience','role','job','work history','did they do','worked','responsib'],
-     a:"Spandhana was a Software Engineering Intern at RealPage in Hyderabad from Nov 2025 to Nov 2026. They migrated 8 backend APIs from Python 3.5 to 3.13, migrated 2 React repositories from 15.6.1 to 18.3.1, built a reusable jqGrid reporting framework, worked on 8 BI chart solutions and built an AI agent for reporting solutions."},
+    {k:['realpage','intern','experience','role','job','work history','did she do','did they do','worked','responsib'],
+     a:"Spandhana was a Software Engineering Intern at RealPage in Hyderabad from Nov 2025 to Nov 2026. She migrated 8 backend APIs from Python 3.5 to 3.13, migrated 2 React repositories from 15.6.1 to 18.3.1, built a reusable jqGrid reporting framework, worked on 8 BI chart solutions and built an AI agent for reporting solutions."},
     {k:['python','3.13','3.5','timeout','api','backend','migrat'],
-     a:"They migrated 8 backend APIs from Python 3.5 to 3.13. Some endpoints were slow or failing because of runtime and dependency compatibility changes. They analysed logs, found the affected libraries and configurations, updated dependencies, adjusted timeouts where needed and validated with API and regression testing. The result was stable API performance and a completed migration."},
+     a:"She migrated 8 backend APIs from Python 3.5 to 3.13. Some endpoints were slow or failing because of runtime and dependency compatibility changes. She analysed logs, found the affected libraries and configurations, updated dependencies, adjusted timeouts where needed and validated with API and regression testing. The result was stable API performance and a completed migration."},
     {k:['react','15.6','18.3','proptypes','createclass','shim','upgrade'],
-     a:"They migrated 2 complete repositories from React 15.6.1 to 18.3.1. Two problems stood out: the app crashed at startup because React 16 removed PropTypes and createClass that the grid library still used, which they fixed with a documented 12-line compatibility shim; and a page crashed on its second render because React 16 freezes style objects in development, which they fixed by copying the style before changing it."},
+     a:"She migrated 2 complete repositories from React 15.6.1 to 18.3.1. Two problems stood out: the app crashed at startup because React 16 removed PropTypes and createClass that the grid library still used, which she fixed with a documented 12-line compatibility shim; and a page crashed on its second render because React 16 freezes style objects in development, which she fixed by copying the style before changing it."},
     {k:['skill','tech','stack','language','tools','know','framework','database','sql'],
      a:"Languages: Python, Java, C, JavaScript. Backend: REST APIs, ASP.NET MVC, FastAPI. Frontend: React, jqGrid, HTML, CSS. Databases: SQL Server, SQL, PostgreSQL. AI: prompt engineering, LLM applications, RAG fundamentals, LangChain. Testing: unit testing, Postman, API testing. Also Docker, Azure Fundamentals, CI/CD, Power BI, Tableau, Git and GitHub."},
     {k:['test','coverage','unit','quality'],
-     a:"They reached 100% unit test coverage in React and Python repositories, with 1,185 Python unit tests."},
+     a:"She reached 100% unit test coverage in React and Python repositories, with 1,185 Python unit tests."},
     {k:['bi ','chart','report','jqgrid','dashboard','agent','revenue'],
-     a:"At RealPage they built a reusable, configurable jqGrid reporting framework, worked on 8 BI chart solutions for revenue-management insights and enhanced the experience of one of them. They also built a Claude-based Reporting Solution Agent that returns architecture guidance, files to change, a testing checklist and reusable patterns, so future reports can be built the same way with less effort."},
+     a:"At RealPage she built a reusable, configurable jqGrid reporting framework, worked on 8 BI chart solutions for revenue-management insights and enhanced the experience of one of them. She also built a Claude-based Reporting Solution Agent that returns architecture guidance, files to change, a testing checklist and reusable patterns, so future reports can be built the same way with less effort."},
     {k:['project','hackathon','amplify','skill map','loan','built','portfolio'],
      a:"Projects: an AI-powered workflow automation assistant for the RealPage Amplify Hackathon, Skill Map (an adaptive upskilling platform), business intelligence dashboards in Power BI and Tableau, and a responsive loan calculator in HTML, CSS and JavaScript."},
     {k:[' ai ','llm','rag','genai','langchain','prompt','copilot','machine'],
-     a:"Spandhana is exploring LLMs, RAG and AI-powered applications through projects and continuous learning. They built a Claude-based reporting agent at RealPage and use GitHub Copilot and other AI tools for debugging, refactoring, testing and documentation."},
+     a:"Spandhana is exploring LLMs, RAG and AI-powered applications through projects and continuous learning. She built a Claude-based reporting agent at RealPage and uses GitHub Copilot and other AI tools for debugging, refactoring, testing and documentation."},
     {k:['education','degree','college','cgpa','study','studied','university','b.tech','btech'],
      a:"B.Tech in Artificial Intelligence and Data Science at Guru Nanak Institutions Technical Campus, Ibrahimpatnam (2022 to 2026, CGPA 8.90). Before that, Intermediate MPC at Narayana Junior College (96.3%) and SSC at Krishnaveni Talent School (CGPA 10)."},
     {k:['manager','feedback','testimonial','recommend'],
-     a:"Their manager at RealPage wrote that their contributions were instrumental in providing meaningful lease-related insights, that they took ownership of several important business metrics with great attention to detail, and that their willingness to embrace agent-assisted development reflects their technical skills."},
+     a:"Her manager at RealPage wrote that her contributions were instrumental in providing meaningful lease-related insights, that she took ownership of several important business metrics with great attention to detail, and that her willingness to embrace agent-assisted development reflects her technical skills."},
     {k:['award','achievement','certif','recognition','hack-arena'],
      a:"Best Outgoing Student Award, Best Class Representative Award, coordinator of the Microsoft Power BI Foundation Workshop, participant in the Hack-Arena 48-hour coding competition, and certified in Software Developer Product Development (PMKVY)."},
     {k:['contact','email','reach','linkedin','hire','hiring','available','availab','open to','job offer'],
      a:"Spandhana is open to full-time roles. Email: kothakapuspandanareddy@gmail.com. LinkedIn: linkedin.com/in/spandhana-reddy. You can also use the Contact section at the bottom of this page."}
-    ,{k:['name','who is','who are','introduce','yourself','summary','about spandhana','about them','overview'],
-     a:"This is the portfolio of Kothakapu Spandhana Reddy, a software engineer with a B.Tech in Artificial Intelligence and Data Science. They spent a year as a Software Engineering Intern at RealPage, working on Python and React migrations, reporting solutions and AI tooling, and are open to full-time roles."}
+    ,{k:['name','who is','who are','introduce','yourself','summary','about spandhana','about them','about her','overview'],
+     a:"This is the portfolio of Kothakapu Spandhana Reddy, a software engineer with a B.Tech in Artificial Intelligence and Data Science. She spent a year as a Software Engineering Intern at RealPage, working on Python and React migrations, reporting solutions and AI tooling, and is open to full-time roles."}
   ];
-  var FALLBACK="I do not have a prepared answer for that. You can ask about their RealPage experience, the Python or React migrations, skills, projects, education or contact details, or email kothakapuspandanareddy@gmail.com.";
+  var FALLBACK="I do not have a prepared answer for that. You can ask about her RealPage experience, the Python or React migrations, skills, projects, education or contact details, or email kothakapuspandanareddy@gmail.com.";
   var panel=document.getElementById('asst-panel'),openBtn=document.getElementById('asst-open'),log=document.getElementById('asst-log'),
       form=document.getElementById('asst-form'),input=document.getElementById('asst-in'),sug=document.getElementById('asst-sug');
   function setOpen(o){panel.hidden=!o;openBtn.setAttribute('aria-expanded',o?'true':'false');if(o)input.focus()}
