@@ -533,7 +533,7 @@ footer{font-size:.85rem;color:var(--muted);padding-bottom:calc(2.5rem + env(safe
 <div class="asst" id="asst">
   <section class="asst-panel" id="asst-panel" aria-label="Portfolio assistant" hidden>
     <div class="asst-head"><div><b>Ask my assistant</b><small>Answers from this portfolio</small></div><button class="asst-x" id="asst-x" type="button" aria-label="Close assistant">×</button></div>
-    <div class="asst-log" id="asst-log" role="log" aria-live="polite"><div class="msg bot">Hi, I can answer common questions about Spandhana's experience, projects and skills. Pick a question or type your own.</div></div>
+    <div class="asst-log" id="asst-log" role="log" aria-live="polite"><div class="msg bot">Ask me about my experience, projects and skills. I search this portfolio and show the most relevant parts.</div></div>
     <div class="asst-sug" id="asst-sug">
       <button type="button">What did she do at RealPage?</button>
       <button type="button">Tell me about the Python migration</button>
@@ -589,55 +589,141 @@ footer{font-size:.85rem;color:var(--muted);padding-bottom:calc(2.5rem + env(safe
 </script>
 <script>
 (function(){
-  var FAQ=[
-    {k:['realpage','intern','experience','role','job','work history','did she do','did they do','worked','responsib'],
-     a:"Spandhana was a Software Engineering Intern at RealPage in Hyderabad from Nov 2025 to Nov 2026. She migrated 8 backend APIs from Python 3.5 to 3.13, migrated 2 React repositories from 15.6.1 to 18.3.1, built a reusable jqGrid reporting framework, worked on 8 BI chart solutions and built an AI agent for reporting solutions."},
-    {k:['python','3.13','3.5','timeout','api','backend','migrat'],
-     a:"She migrated 8 backend APIs from Python 3.5 to 3.13. Some endpoints were slow or failing because of runtime and dependency compatibility changes. She analysed logs, found the affected libraries and configurations, updated dependencies, adjusted timeouts where needed and validated with API and regression testing. The result was stable API performance and a completed migration."},
-    {k:['react','15.6','18.3','proptypes','createclass','shim','upgrade'],
-     a:"She migrated 2 complete repositories from React 15.6.1 to 18.3.1. Two problems stood out: the app crashed at startup because React 16 removed PropTypes and createClass that the grid library still used, which she fixed with a documented 12-line compatibility shim; and a page crashed on its second render because React 16 freezes style objects in development, which she fixed by copying the style before changing it."},
-    {k:['skill','tech','stack','language','tools','know','framework','database','sql'],
-     a:"Languages: Python, Java, C, JavaScript. Backend: REST APIs, ASP.NET MVC, FastAPI. Frontend: React, jqGrid, HTML, CSS. Databases: SQL Server, SQL, PostgreSQL. AI: prompt engineering, LLM applications, RAG fundamentals, LangChain. Testing: unit testing, Postman, API testing. Also Docker, Azure Fundamentals, CI/CD, Power BI, Tableau, Git and GitHub."},
-    {k:['test','coverage','unit','quality'],
-     a:"She reached 100% unit test coverage in React and Python repositories, with 1,185 Python unit tests."},
-    {k:['bi ','chart','report','jqgrid','dashboard','agent','revenue'],
-     a:"At RealPage she built a reusable, configurable jqGrid reporting framework, worked on 8 BI chart solutions for revenue-management insights and enhanced the experience of one of them. She also built a Claude-based Reporting Solution Agent that returns architecture guidance, files to change, a testing checklist and reusable patterns, so future reports can be built the same way with less effort."},
-    {k:['project','hackathon','amplify','skill map','loan','built','portfolio'],
-     a:"Projects: an AI-powered workflow automation assistant for the RealPage Amplify Hackathon, Skill Map (an adaptive upskilling platform), business intelligence dashboards in Power BI and Tableau, and a responsive loan calculator in HTML, CSS and JavaScript."},
-    {k:[' ai ','llm','rag','genai','langchain','prompt','copilot','machine'],
-     a:"Spandhana is exploring LLMs, RAG and AI-powered applications through projects and continuous learning. She built a Claude-based reporting agent at RealPage and uses GitHub Copilot and other AI tools for debugging, refactoring, testing and documentation."},
-    {k:['education','degree','college','cgpa','study','studied','university','b.tech','btech'],
-     a:"B.Tech in Artificial Intelligence and Data Science at Guru Nanak Institutions Technical Campus, Ibrahimpatnam (2022 to 2026, CGPA 8.90). Before that, Intermediate MPC at Narayana Junior College (96.3%) and SSC at Krishnaveni Talent School (CGPA 10)."},
-    {k:['manager','feedback','testimonial','recommend'],
-     a:"Her manager at RealPage wrote that her contributions were instrumental in providing meaningful lease-related insights, that she took ownership of several important business metrics with great attention to detail, and that her willingness to embrace agent-assisted development reflects her technical skills."},
-    {k:['award','achievement','certif','recognition','hack-arena'],
-     a:"Best Outgoing Student Award, Best Class Representative Award, coordinator of the Microsoft Power BI Foundation Workshop, participant in the Hack-Arena 48-hour coding competition, and certified in Software Developer Product Development (PMKVY)."},
-    {k:['contact','email','reach','linkedin','hire','hiring','available','availab','open to','job offer'],
-     a:"Spandhana is open to full-time roles. Email: kothakapuspandanareddy@gmail.com. LinkedIn: linkedin.com/in/spandhana-reddy. You can also use the Contact section at the bottom of this page."}
-    ,{k:['name','who is','who are','introduce','yourself','summary','about spandhana','about them','about her','overview'],
-     a:"This is the portfolio of Kothakapu Spandhana Reddy, a software engineer with a B.Tech in Artificial Intelligence and Data Science. She spent a year as a Software Engineering Intern at RealPage, working on Python and React migrations, reporting solutions and AI tooling, and is open to full-time roles."}
-  ];
-  var FALLBACK="I do not have a prepared answer for that. You can ask about her RealPage experience, the Python or React migrations, skills, projects, education or contact details, or email kothakapuspandanareddy@gmail.com.";
   var panel=document.getElementById('asst-panel'),openBtn=document.getElementById('asst-open'),log=document.getElementById('asst-log'),
       form=document.getElementById('asst-form'),input=document.getElementById('asst-in'),sug=document.getElementById('asst-sug');
   function setOpen(o){panel.hidden=!o;openBtn.setAttribute('aria-expanded',o?'true':'false');if(o)input.focus()}
   openBtn.addEventListener('click',function(){setOpen(panel.hidden)});
   document.getElementById('asst-x').addEventListener('click',function(){setOpen(false);openBtn.focus()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)setOpen(false)});
-  function add(cls,text){var d=document.createElement('div');d.className='msg '+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight}
-  function answer(q){
-    var t=' '+q.toLowerCase().replace(/[^a-z0-9.+# ]/g,' ')+' ',best=null,score=0;
-    FAQ.forEach(function(f){
-      var n=0;f.k.forEach(function(w){if(t.indexOf(w)>-1)n++});
-      if(n>score){score=n;best=f}
+
+  /* ---- retrieval over the page's own content ---- */
+  var STOP={};('a an the and or of to in on for with is are was were be been it its this that these those what which who whom how do does did can could would should about tell me you your her his their them they she he i my we our at by from as into over any some more most also than then there here have has had not no yes please give show list know knows where when why whose spandhana reddy kothakapu').split(' ').forEach(function(w){STOP[w]=1});
+  var EXPAND={
+    certif:'certified award recognition pmkvy hack-arena workshop',award:'award recognition best outgoing representative',achiev:'award recognition',
+    contact:'email linkedin open roles',email:'email contact',reach:'email linkedin contact',hire:'open roles email linkedin',hiring:'open roles email linkedin',available:'open roles',
+    college:'education b.tech cgpa campus',universit:'education b.tech cgpa campus',degree:'education b.tech cgpa',educat:'b.tech cgpa campus intermediate',studi:'education b.tech',study:'education b.tech cgpa campus',crash:'crash cause fix error',broke:'crash cause fix',fail:'crash cause fix error',
+    skill:'languages backend frontend databases testing',tech:'languages backend frontend databases',stack:'languages backend frontend databases',tool:'languages backend frontend databases testing',
+    bug:'crash cause fix error',error:'crash cause fix',problem:'crash cause fix problem',issue:'crash cause fix problem',challeng:'crash cause fix problem',
+    test:'unit coverage testing',manager:'manager feedback',boss:'manager feedback',testimonial:'manager feedback',
+    project:'projects hackathon skill map loan dashboards',built:'projects reporting migrated',build:'projects reporting migrated',
+    experience:'realpage intern software engineering',job:'realpage intern software engineering',work:'realpage intern',intern:'realpage software engineering',
+    ai:'llm rag genai agent',llm:'ai rag genai',agent:'reporting solution agent claude',
+    name:'software engineer portfolio',intro:'software engineer portfolio',
+    python:'3.13 migrated api',react:'18.3.1 migrated repositories',report:'reporting jqgrid bi chart',chart:'bi reporting',
+    approach:'learn understand build reliable improve',principl:'approach learn understand build reliable improve',philosoph:'approach learn understand build reliable improve'
+  };
+  function stem(w){
+    if(w.length>4){
+      if(/ies$/.test(w))return w.replace(/ies$/,'y');
+      w=w.replace(/(ing|ed|es|s|ly)$/,'');
+    }
+    return w;
+  }
+  function tokens(s,keepStop){
+    var out=[];
+    s.toLowerCase().split(/[^a-z0-9.+#\-]+/).forEach(function(t){
+      t=t.replace(/^[.\-]+|[.\-]+$/g,'');
+      if(!t||(!keepStop&&STOP[t]))return;
+      out.push(stem(t));
     });
-    return best?best.a:FALLBACK;
+    return out;
   }
-  function ask(q){
-    q=q.trim();if(!q)return;
-    sug.hidden=true;add('me',q);
-    setTimeout(function(){add('bot',answer(q))},250);
+  function txt(el){return el?el.textContent.replace(/\s+/g,' ').trim():''}
+  var chunks=null,df={},avg=0;
+  function add(title,text,el){
+    if(!text)return;
+    var sec=el&&el.closest?el.closest('section'):null;
+    chunks.push({title:title,text:text,sec:sec&&sec.id?sec.id:'top',toks:tokens(title+' '+title+' '+text)});
   }
+  function build(){
+    chunks=[];
+    var q=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+    add('Introduction',txt(document.querySelector('.hero .lede')),document.querySelector('.hero'));
+    add('About',txt(document.querySelector('#about .about p')),document.getElementById('about'));
+    q('#about .facts>div').forEach(function(d){add(txt(d.querySelector('b')),txt(d.querySelector('span')),d)});
+    q('#approach .principles>div').forEach(function(d){add('Approach: '+txt(d.querySelector('h3')),txt(d.querySelector('p')),d)});
+    q('#skilltabs .tab').forEach(function(t){
+      var p=document.querySelector('[data-p="'+t.getAttribute('data-t')+'"]');
+      add('Skills: '+txt(t),q('span',p).map(txt).join(', '),p);
+    });
+    var job=document.querySelector('.job');
+    if(job)add('Software Engineering Intern at RealPage',txt(job.querySelector('.eyebrow'))+'. '+txt(job.querySelector('.co')),job);
+    q('.stats>div').forEach(function(d){add('Highlight: '+txt(d.querySelector('span')),txt(d.querySelector('b'))+' '+txt(d.querySelector('span')),d)});
+    q('.job .group').forEach(function(g){
+      var h=txt(g.querySelector('h4'));
+      q('li',g).forEach(function(li){add('RealPage: '+h,txt(li),li)});
+    });
+    q('.case').forEach(function(c){
+      var t=txt(c.querySelector('h3'));
+      q('.cgrid>div',c).forEach(function(d){
+        add('Case study, '+t+' ('+txt(d.querySelector('h4'))+')',q('p',d).map(txt).join(' '),d);
+      });
+    });
+    q('.proj').forEach(function(p){add('Project: '+txt(p.querySelector('h3')),txt(p.querySelector('.tag'))+'. '+q('li',p).map(txt).join(' '),p)});
+    add('Manager feedback',txt(document.querySelector('.quote blockquote')),document.querySelector('.quote'));
+    q('.edu .row').forEach(function(r){add('Education: '+txt(r.querySelector('strong')),txt(r.querySelector('.when'))+'. '+q('span:not(.when)',r).map(txt).join(' '),r)});
+    q('.awards li').forEach(function(li){add('Recognition: '+txt(li.querySelector('b')),txt(li),li)});
+    var mail=document.querySelector('[data-copy]'),li=document.querySelector('.reach a');
+    add('Contact','I am open to full-time roles. Email: '+(mail?mail.getAttribute('data-copy'):'')+'. LinkedIn: '+(li?li.getAttribute('href'):''),document.getElementById('contact'));
+    var tot=0;
+    chunks.forEach(function(c){
+      tot+=c.toks.length;
+      var seen={};c.toks.forEach(function(t){if(!seen[t]){seen[t]=1;df[t]=(df[t]||0)+1}});
+    });
+    avg=tot/chunks.length;
+  }
+  function search(query){
+    if(!chunks)build();
+    var q=tokens(query);
+    var lower=query.toLowerCase();
+    Object.keys(EXPAND).forEach(function(k){if(lower.indexOf(k)>-1)q=q.concat(tokens(EXPAND[k]))});
+    if(!q.length)return [];
+    var uniq={};q.forEach(function(t){uniq[t]=(uniq[t]||0)+1});
+    var N=chunks.length,k1=1.4,b=.6;
+    var scored=chunks.map(function(c){
+      var tf={};c.toks.forEach(function(t){tf[t]=(tf[t]||0)+1});
+      var s=0;
+      Object.keys(uniq).forEach(function(t){
+        if(!tf[t])return;
+        var idf=Math.log(1+(N-df[t]+.5)/(df[t]+.5));
+        s+=idf*(tf[t]*(k1+1))/(tf[t]+k1*(1-b+b*c.toks.length/avg))*(uniq[t]>1?1.15:1);
+      });
+      return {c:c,s:s*(/^Highlight:/.test(c.title)?.7:/^Case study/.test(c.title)?1.15:1)};
+    }).filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s});
+    if(!scored.length||scored[0].s<1.2)return [];
+    var top=scored[0].s,res=[];
+    for(var i=0;i<scored.length&&res.length<3;i++){
+      if(scored[i].s>=top*.7)res.push(scored[i].c);
+    }
+    return res;
+  }
+
+  /* ---- chat ---- */
+  function bubble(cls){var d=document.createElement('div');d.className='msg '+cls;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+  function clip(s,n){return s.length>n?s.slice(0,n).replace(/\s+\S*$/,'')+'...':s}
+  function reply(q){
+    var b=bubble('bot');b.textContent='...';
+    setTimeout(function(){
+      b.textContent='';
+      var low=q.toLowerCase().trim();
+      if(/^(hi|hello|hey|hii|good (morning|afternoon|evening))\b/.test(low)&&low.length<25){b.textContent='Hello. Ask me about my RealPage experience, the Python and React migrations, my projects, skills, education or how to contact me.';return}
+      if(/^(thanks|thank you|thx)\b/.test(low)){b.textContent='You are welcome. Ask me anything else about my work.';return}
+      var res=search(q);
+      if(!res.length){b.textContent='I could not find that on this page. You can ask about my RealPage experience, the Python or React migrations, skills, projects, education or contact details, or email me at kothakapuspandanareddy@gmail.com.';return}
+      res.forEach(function(c,i){
+        var w=document.createElement('div');if(i)w.style.marginTop='.7rem';
+        var h=document.createElement('strong');h.textContent=c.title;w.appendChild(h);
+        w.appendChild(document.createElement('br'));
+        w.appendChild(document.createTextNode(clip(c.text,560)));
+        w.appendChild(document.createTextNode(' '));
+        var a=document.createElement('a');a.href='#'+c.sec;a.textContent='See on page';a.style.whiteSpace='nowrap';
+        w.appendChild(a);
+        b.appendChild(w);
+      });
+      log.scrollTop=log.scrollHeight;
+    },350);
+  }
+  function ask(q){q=q.trim();if(!q)return;sug.hidden=true;bubble('me').textContent=q;reply(q)}
   form.addEventListener('submit',function(e){e.preventDefault();var q=input.value;input.value='';ask(q)});
   sug.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){ask(b.textContent)})});
 })();
