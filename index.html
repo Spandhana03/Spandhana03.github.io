@@ -522,6 +522,7 @@ footer{font-size:.85rem;color:var(--muted);padding-bottom:calc(2.5rem + env(safe
         <div class="reach">
           <button type="button" data-copy="kothakapuspandanareddy@gmail.com">kothakapuspandanareddy@gmail.com</button>
           <a href="https://www.linkedin.com/in/spandhana-reddy" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://github.com/Spandhana03" target="_blank" rel="noopener">GitHub ↗</a>
           <a href="Spandhana_Reddy_Resume.pdf" download>Download resume ↓</a>
         </div>
         <span class="hint" id="hint" role="status"></span>
@@ -667,7 +668,7 @@ footer{font-size:.85rem;color:var(--muted);padding-bottom:calc(2.5rem + env(safe
     q('.edu .row').forEach(function(r){add('Education: '+txt(r.querySelector('strong')),txt(r.querySelector('.when'))+'. '+q('span:not(.when)',r).map(txt).join(' '),r)});
     q('.awards li').forEach(function(li){add('Recognition: '+txt(li.querySelector('b')),txt(li),li)});
     var mail=document.querySelector('[data-copy]'),li=document.querySelector('.reach a');
-    add('Contact','I am open to full-time roles. Email: '+(mail?mail.getAttribute('data-copy'):'')+'. LinkedIn: '+(li?li.getAttribute('href'):''),document.getElementById('contact'));
+    add('Contact','I am open to full-time roles. Email: '+(mail?mail.getAttribute('data-copy'):'')+'. LinkedIn: '+(li?li.getAttribute('href'):'')+'. GitHub: https://github.com/Spandhana03',document.getElementById('contact'));
     var tot=0;
     chunks.forEach(function(c){
       tot+=c.toks.length;
