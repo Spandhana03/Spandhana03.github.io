@@ -186,6 +186,31 @@ section{padding-block:clamp(3rem,8vw,5.5rem) 0}
 .hint{font-size:.85rem;min-height:1.3rem;color:color-mix(in srgb,var(--on-contrast) 80%,transparent)}
 footer{font-size:.85rem;color:var(--muted);padding-bottom:calc(2.5rem + env(safe-area-inset-bottom,0px))}
 
+/* assistant */
+.asst{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:.7rem;max-width:calc(100vw - 32px)}
+.asst-open{display:flex;align-items:center;gap:.7rem;border:0;background:transparent;padding:0;cursor:pointer;font-family:var(--sans)}
+.asst-open .lbl{background:var(--contrast);color:var(--on-contrast);border-radius:999px;padding:.6rem 1.1rem;font-weight:600;font-size:.85rem}
+.asst-open .orb{position:relative;display:grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:50%;background:var(--deep);box-shadow:0 8px 24px rgba(31,44,64,.25)}
+.asst-open .orb svg{width:1.4rem;height:1.4rem;stroke:var(--panel);fill:none;stroke-width:1.6;stroke-linejoin:round}
+:root[data-theme="dark"] .asst-open .orb svg{stroke:var(--bg)}
+.asst-panel{width:min(24rem,calc(100vw - 32px));max-height:min(32rem,calc(100vh - 8rem));display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 50px rgba(31,44,64,.22);overflow:hidden}
+.asst-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1.1rem;border-bottom:1px solid var(--line)}
+.asst-head b{font:500 1.15rem var(--serif);color:var(--ink)}
+.asst-head small{display:block;font:400 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.asst-x{border:0;background:transparent;color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer;padding:.2rem .5rem;border-radius:8px}
+.asst-log{flex:1;min-height:8rem;overflow-y:auto;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.7rem;font-size:.92rem}
+.msg{max-width:88%;padding:.6rem .9rem;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.msg.bot{background:var(--pale);color:var(--ink);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--contrast);color:var(--on-contrast);border-bottom-right-radius:4px;align-self:flex-end}
+.asst-sug{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 1.1rem .8rem}
+.asst-sug button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:.35rem .8rem;font:500 .78rem var(--sans);cursor:pointer}
+.asst-sug button:hover{color:var(--ink);background:var(--pale)}
+.asst-form{display:flex;gap:.5rem;padding:.7rem;border-top:1px solid var(--line)}
+.asst-form input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:.55rem 1rem;font:400 .92rem var(--sans)}
+.asst-form button{border:0;background:var(--deep);color:var(--panel);border-radius:999px;padding:.55rem 1.1rem;font:600 .85rem var(--sans);cursor:pointer}
+.asst-form button:disabled{opacity:.5;cursor:default}
+@media (max-width:480px){.asst-open .lbl{display:none}}
+
 @media (prefers-reduced-motion:no-preference){
   .hero>*{animation:rise .7s ease both}
   .hero>*:nth-child(2){animation-delay:.05s}.hero>*:nth-child(3){animation-delay:.1s}.hero>*:nth-child(4){animation-delay:.15s}.hero>*:nth-child(5){animation-delay:.2s}
@@ -505,6 +530,21 @@ footer{font-size:.85rem;color:var(--muted);padding-bottom:calc(2.5rem + env(safe
 
 
 
+<div class="asst" id="asst">
+  <section class="asst-panel" id="asst-panel" aria-label="Portfolio assistant" hidden>
+    <div class="asst-head"><div><b>Ask my assistant</b><small>Answers from this portfolio</small></div><button class="asst-x" id="asst-x" type="button" aria-label="Close assistant">×</button></div>
+    <div class="asst-log" id="asst-log" role="log" aria-live="polite"><div class="msg bot">Hi, I can answer common questions about Spandhana's experience, projects and skills. Pick a question or type your own.</div></div>
+    <div class="asst-sug" id="asst-sug">
+      <button type="button">What did they do at RealPage?</button>
+      <button type="button">Tell me about the Python migration</button>
+      <button type="button">How can I contact them?</button>
+      <button type="button">What are their strongest skills?</button>
+    </div>
+    <form class="asst-form" id="asst-form"><input id="asst-in" type="text" maxlength="400" placeholder="Ask anything about my work" autocomplete="off" aria-label="Your question"><button id="asst-go" type="submit">Send</button></form>
+  </section>
+  <button class="asst-open" id="asst-open" type="button" aria-expanded="false" aria-controls="asst-panel"><span class="lbl">Ask my assistant</span><span class="orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></span></button>
+</div>
+
 <script>
 (function(){
   var root=document.documentElement;
@@ -545,6 +585,59 @@ footer{font-size:.85rem;color:var(--muted);padding-bottom:calc(2.5rem + env(safe
       try{navigator.clipboard.writeText(t).then(function(){hint.textContent='Copied '+t},sel)}catch(e){sel()}
     });
   });
+})();
+</script>
+<script>
+(function(){
+  var FAQ=[
+    {k:['realpage','intern','experience','role','job','work history','did they do','worked','responsib'],
+     a:"Spandhana was a Software Engineering Intern at RealPage in Hyderabad from Nov 2025 to Nov 2026. They migrated 8 backend APIs from Python 3.5 to 3.13, migrated 2 React repositories from 15.6.1 to 18.3.1, built a reusable jqGrid reporting framework, worked on 8 BI chart solutions and built an AI agent for reporting solutions."},
+    {k:['python','3.13','3.5','timeout','api','backend','migrat'],
+     a:"They migrated 8 backend APIs from Python 3.5 to 3.13. Some endpoints were slow or failing because of runtime and dependency compatibility changes. They analysed logs, found the affected libraries and configurations, updated dependencies, adjusted timeouts where needed and validated with API and regression testing. The result was stable API performance and a completed migration."},
+    {k:['react','15.6','18.3','proptypes','createclass','shim','upgrade'],
+     a:"They migrated 2 complete repositories from React 15.6.1 to 18.3.1. Two problems stood out: the app crashed at startup because React 16 removed PropTypes and createClass that the grid library still used, which they fixed with a documented 12-line compatibility shim; and a page crashed on its second render because React 16 freezes style objects in development, which they fixed by copying the style before changing it."},
+    {k:['skill','tech','stack','language','tools','know','framework','database','sql'],
+     a:"Languages: Python, Java, C, JavaScript. Backend: REST APIs, ASP.NET MVC, FastAPI. Frontend: React, jqGrid, HTML, CSS. Databases: SQL Server, SQL, PostgreSQL. AI: prompt engineering, LLM applications, RAG fundamentals, LangChain. Testing: unit testing, Postman, API testing. Also Docker, Azure Fundamentals, CI/CD, Power BI, Tableau, Git and GitHub."},
+    {k:['test','coverage','unit','quality'],
+     a:"They reached 100% unit test coverage in React and Python repositories, with 1,185 Python unit tests."},
+    {k:['bi ','chart','report','jqgrid','dashboard','agent','revenue'],
+     a:"At RealPage they built a reusable, configurable jqGrid reporting framework, worked on 8 BI chart solutions for revenue-management insights and enhanced the experience of one of them. They also built a Claude-based Reporting Solution Agent that returns architecture guidance, files to change, a testing checklist and reusable patterns, so future reports can be built the same way with less effort."},
+    {k:['project','hackathon','amplify','skill map','loan','built','portfolio'],
+     a:"Projects: an AI-powered workflow automation assistant for the RealPage Amplify Hackathon, Skill Map (an adaptive upskilling platform), business intelligence dashboards in Power BI and Tableau, and a responsive loan calculator in HTML, CSS and JavaScript."},
+    {k:[' ai ','llm','rag','genai','langchain','prompt','copilot','machine'],
+     a:"Spandhana is exploring LLMs, RAG and AI-powered applications through projects and continuous learning. They built a Claude-based reporting agent at RealPage and use GitHub Copilot and other AI tools for debugging, refactoring, testing and documentation."},
+    {k:['education','degree','college','cgpa','study','studied','university','b.tech','btech'],
+     a:"B.Tech in Artificial Intelligence and Data Science at Guru Nanak Institutions Technical Campus, Ibrahimpatnam (2022 to 2026, CGPA 8.90). Before that, Intermediate MPC at Narayana Junior College (96.3%) and SSC at Krishnaveni Talent School (CGPA 10)."},
+    {k:['manager','feedback','testimonial','recommend'],
+     a:"Their manager at RealPage wrote that their contributions were instrumental in providing meaningful lease-related insights, that they took ownership of several important business metrics with great attention to detail, and that their willingness to embrace agent-assisted development reflects their technical skills."},
+    {k:['award','achievement','certif','recognition','hack-arena'],
+     a:"Best Outgoing Student Award, Best Class Representative Award, coordinator of the Microsoft Power BI Foundation Workshop, participant in the Hack-Arena 48-hour coding competition, and certified in Software Developer Product Development (PMKVY)."},
+    {k:['contact','email','reach','linkedin','hire','hiring','available','availab','open to','job offer'],
+     a:"Spandhana is open to full-time roles. Email: kothakapuspandanareddy@gmail.com. LinkedIn: linkedin.com/in/spandhana-reddy. You can also use the Contact section at the bottom of this page."}
+  ];
+  var FALLBACK="I do not have a prepared answer for that. You can ask about their RealPage experience, the Python or React migrations, skills, projects, education or contact details, or email kothakapuspandanareddy@gmail.com.";
+  var panel=document.getElementById('asst-panel'),openBtn=document.getElementById('asst-open'),log=document.getElementById('asst-log'),
+      form=document.getElementById('asst-form'),input=document.getElementById('asst-in'),sug=document.getElementById('asst-sug');
+  function setOpen(o){panel.hidden=!o;openBtn.setAttribute('aria-expanded',o?'true':'false');if(o)input.focus()}
+  openBtn.addEventListener('click',function(){setOpen(panel.hidden)});
+  document.getElementById('asst-x').addEventListener('click',function(){setOpen(false);openBtn.focus()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)setOpen(false)});
+  function add(cls,text){var d=document.createElement('div');d.className='msg '+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight}
+  function answer(q){
+    var t=' '+q.toLowerCase().replace(/[^a-z0-9.+# ]/g,' ')+' ',best=null,score=0;
+    FAQ.forEach(function(f){
+      var n=0;f.k.forEach(function(w){if(t.indexOf(w)>-1)n++});
+      if(n>score){score=n;best=f}
+    });
+    return best?best.a:FALLBACK;
+  }
+  function ask(q){
+    q=q.trim();if(!q)return;
+    sug.hidden=true;add('me',q);
+    setTimeout(function(){add('bot',answer(q))},250);
+  }
+  form.addEventListener('submit',function(e){e.preventDefault();var q=input.value;input.value='';ask(q)});
+  sug.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){ask(b.textContent)})});
 })();
 </script>
 </body>
