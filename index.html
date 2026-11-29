@@ -193,7 +193,7 @@ footer{font-size:.85rem;color:var(--muted);padding-bottom:calc(2.5rem + env(safe
 .asst-open .orb{position:relative;display:grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:50%;background:var(--deep);box-shadow:0 8px 24px rgba(31,44,64,.25)}
 .asst-open .orb svg{width:1.4rem;height:1.4rem;stroke:var(--panel);fill:none;stroke-width:1.6;stroke-linejoin:round}
 :root[data-theme="dark"] .asst-open .orb svg{stroke:var(--bg)}
-.asst-panel{width:min(24rem,calc(100vw - 32px));max-height:min(32rem,calc(100vh - 8rem));display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 50px rgba(31,44,64,.22);overflow:hidden}
+.asst-panel{padding:0;width:min(24rem,calc(100vw - 32px));max-height:min(32rem,calc(100vh - 8rem));display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 50px rgba(31,44,64,.22);overflow:hidden}
 .asst-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1.1rem;border-bottom:1px solid var(--line)}
 .asst-head b{font:500 1.15rem var(--serif);color:var(--ink)}
 .asst-head small{display:block;font:400 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -614,6 +614,8 @@ footer{font-size:.85rem;color:var(--muted);padding-bottom:calc(2.5rem + env(safe
      a:"Best Outgoing Student Award, Best Class Representative Award, coordinator of the Microsoft Power BI Foundation Workshop, participant in the Hack-Arena 48-hour coding competition, and certified in Software Developer Product Development (PMKVY)."},
     {k:['contact','email','reach','linkedin','hire','hiring','available','availab','open to','job offer'],
      a:"Spandhana is open to full-time roles. Email: kothakapuspandanareddy@gmail.com. LinkedIn: linkedin.com/in/spandhana-reddy. You can also use the Contact section at the bottom of this page."}
+    ,{k:['name','who is','who are','introduce','yourself','summary','about spandhana','about them','overview'],
+     a:"This is the portfolio of Kothakapu Spandhana Reddy, a software engineer with a B.Tech in Artificial Intelligence and Data Science. They spent a year as a Software Engineering Intern at RealPage, working on Python and React migrations, reporting solutions and AI tooling, and are open to full-time roles."}
   ];
   var FALLBACK="I do not have a prepared answer for that. You can ask about their RealPage experience, the Python or React migrations, skills, projects, education or contact details, or email kothakapuspandanareddy@gmail.com.";
   var panel=document.getElementById('asst-panel'),openBtn=document.getElementById('asst-open'),log=document.getElementById('asst-log'),
